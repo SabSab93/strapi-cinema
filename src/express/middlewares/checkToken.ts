@@ -1,6 +1,13 @@
 import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 
+interface DecodedToken {
+  id: number;
+  email: string;
+  iat: number;
+  exp: number;
+}
+
 export const checkToken = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const fullToken = req.headers.authorization;
@@ -15,7 +22,10 @@ export const checkToken = async (req: Request, res: Response, next: NextFunction
       return res.status(401).json({ message: 'Invalid token type' });
     }
 
-    jwt.verify(token, process.env.JWT_SECRET!);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as DecodedToken;
+    req.token = token;
+    req.user = decoded;
+
     return next();
   } catch {
     return res.status(401).json({ message: 'Invalid or expired token' });

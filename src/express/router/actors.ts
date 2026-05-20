@@ -1,7 +1,9 @@
 import { Router } from 'express';
 import { prisma } from '../prisma';
+import { checkToken } from '../middlewares/checkToken';
 
 export const actorRouter = Router();
+// actorRouter.use(checkToken)
 
 // POST
 actorRouter.post('/', async (req, res) => {
