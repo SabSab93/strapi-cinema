@@ -1,0 +1,96 @@
+### -----------------------------------------------------------------
+### STRAPI REST - VERSION SCOLAIRE (SANS VARIABLES)
+### Remplace TON_JWT_ICI et TON_DOCUMENT_ID_MOVIE
+### -----------------------------------------------------------------
+
+### 1) Tous les films (lecture publique)
+GET http://localhost:1337/api/movies
+
+### 2) Films contenant "H" (insensible a la casse)
+GET http://localhost:1337/api/movies?filters[title][$containsi]=h
+
+### 3) Films avec acteurs (populate)
+GET http://localhost:1337/api/movies?populate=actors
+
+### 4) Acteurs d'un film (remplacer TON_DOCUMENT_ID_MOVIE)
+GET http://localhost:1337/api/movies/TON_DOCUMENT_ID_MOVIE?populate=actors
+
+### 5) Les 3 films les plus recents
+GET http://localhost:1337/api/movies?sort=releaseDate:desc&pagination[limit]=3
+
+### 6) Du 2eme au 4eme film
+GET http://localhost:1337/api/movies?pagination[start]=1&pagination[limit]=3
+
+### 7) Creer un utilisateur API (Users & Permissions)
+POST http://localhost:1337/api/auth/local/register
+Content-Type: application/json
+
+{
+  "username": "sabrina-api",
+  "email": "sabrinah_38@hotmail.fr",
+  "password": "Kiwi38100"
+}
+
+### 8) Connexion utilisateur API (recuperer JWT)
+POST http://localhost:1337/api/auth/local
+Content-Type: application/json
+
+{
+  "identifier": "sabrinah_38@hotmail.fr",
+  "password": "Kiwi38100"
+}
+
+### 9) Recuperer profil utilisateur connecte
+GET http://localhost:1337/api/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzc5MjY0Njc0LCJleHAiOjE3ODE4NTY2NzR9.fTBr6rR6HOvOsVYUTm2lK209OScIr4aW7NM8x91z2iw
+
+### 10) Changer mot de passe utilisateur connecte
+POST http://localhost:1337/api/auth/change-password
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzc5MjY1MDI0LCJleHAiOjE3ODE4NTcwMjR9.0BX2cmZSINrYxL4xDyq5hhWAPwViqOaNd9e4TyaNe0k
+Content-Type: application/json
+
+{
+  "currentPassword": "Kiwi38100",
+  "password": "Kiwi38100New!",
+  "passwordConfirmation": "Kiwi38100New!"
+}
+
+### 11) Creer un film (doit echouer sans token)
+POST http://localhost:1337/api/movies
+Content-Type: application/json
+
+{
+  "data": {
+    "title": "Test sans token",
+    "description": "Doit etre refuse",
+    "releaseDate": "2026-05-20"
+  }
+}
+
+### 12) Creer un film (doit marcher avec token)
+POST http://localhost:1337/api/movies
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzc5MjY0Njc0LCJleHAiOjE3ODE4NTY2NzR9.fTBr6rR6HOvOsVYUTm2lK209OScIr4aW7NM8x91z2iw
+Content-Type: application/json
+
+{
+  "data": {
+    "title": "Test avec token",
+    "description": "Doit etre accepte",
+    "releaseDate": "2026-05-20"
+  }
+}
+
+### 13) Modifier un film (remplacer TON_DOCUMENT_ID_MOVIE)
+PUT http://localhost:1337/api/movies/TON_DOCUMENT_ID_MOVIE
+Authorization: Bearer TON_JWT_ICI
+Content-Type: application/json
+
+{
+  "data": {
+    "description": "Description modifiee avec JWT"
+  }
+}
+
+### 14) Supprimer un film (remplacer TON_DOCUMENT_ID_MOVIE)
+DELETE http://localhost:1337/api/movies/TON_DOCUMENT_ID_MOVIE
+Authorization: Bearer TON_JWT_ICI
