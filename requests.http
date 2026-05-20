@@ -1,6 +1,6 @@
 ### -----------------------------------------------------------------
 ### STRAPI REST - VERSION SCOLAIRE (SANS VARIABLES)
-### Remplace TON_JWT_ICI et TON_DOCUMENT_ID_MOVIE
+### Remplace JWT et DOCUMENT_ID_MOVIE
 ### -----------------------------------------------------------------
 
 ### 1) Tous les films (lecture publique)
@@ -12,8 +12,8 @@ GET http://localhost:1337/api/movies?filters[title][$containsi]=h
 ### 3) Films avec acteurs (populate)
 GET http://localhost:1337/api/movies?populate=actors
 
-### 4) Acteurs d'un film (remplacer TON_DOCUMENT_ID_MOVIE)
-GET http://localhost:1337/api/movies/TON_DOCUMENT_ID_MOVIE?populate=actors
+### 4) Acteurs d'un film (remplacer DOCUMENT_ID_MOVIE)
+GET http://localhost:1337/api/movies/DOCUMENT_ID_MOVIE?populate=actors
 
 ### 5) Les 3 films les plus recents
 GET http://localhost:1337/api/movies?sort=releaseDate:desc&pagination[limit]=3
@@ -80,9 +80,9 @@ Content-Type: application/json
   }
 }
 
-### 13) Modifier un film (remplacer TON_DOCUMENT_ID_MOVIE)
-PUT http://localhost:1337/api/movies/TON_DOCUMENT_ID_MOVIE
-Authorization: Bearer TON_JWT_ICI
+### 13) Modifier un film (remplacer DOCUMENT_ID_MOVIE)
+PUT http://localhost:1337/api/movies/DOCUMENT_ID_MOVIE
+Authorization: Bearer JWT
 Content-Type: application/json
 
 {
@@ -91,6 +91,6 @@ Content-Type: application/json
   }
 }
 
-### 14) Supprimer un film (remplacer TON_DOCUMENT_ID_MOVIE)
+### 14) Supprimer un film (remplacer DOCUMENT_ID_MOVIE)
 DELETE http://localhost:1337/api/movies/TON_DOCUMENT_ID_MOVIE
-Authorization: Bearer TON_JWT_ICI
+Authorization: Bearer JWT
